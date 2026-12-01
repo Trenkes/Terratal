@@ -260,7 +260,7 @@
       margin-bottom: 16px;
     }
     /* seção de Novidades um pouco mais larga para os cards ficarem mais largos */
-    .novidades .secao { max-width: 1020px; }
+    .novidades .secao, .avaliacoes .secao { max-width: 1020px; }
     .grade {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -431,56 +431,83 @@
     }
     .botao-promo:hover { filter: brightness(1.08); }
 
-    /* ===== AVALIAÇÕES ===== */
+    /* ===== AVALIAÇÕES ("A voz do povo") ===== */
     .avaliacoes {
       background: linear-gradient(180deg, #f4f9e4 0%, #e2f2c4 100%);
       padding: 48px 24px 64px;
     }
+    .titulo-com-icone { display: flex; align-items: center; gap: 8px; }
+    .titulo-com-icone svg { color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
     .grade-avaliacoes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
     .avaliacao {
-      background: linear-gradient(180deg, #ffffff 0%, #ffffff 60%, #f3f7ea 100%);
-      border: 1px solid #d6e6b8;
+      background: #fff;
+      border: 1px solid #ddd;
       border-radius: 4px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(80, 120, 30, 0.12), inset 0 1px 0 #fff;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .avaliacao:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    /* foto do cliente com o produto */
+    .avaliacao-foto {
+      aspect-ratio: 4 / 3;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+    .avaliacao-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avaliacao-info { padding: 12px 14px 16px; }
+    .avaliacao-topo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .avaliacao-topo strong { font-size: 15px; font-weight: 700; flex: 1; }
+    .avaliacao-topo .data {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 13px;
+      color: #999;
+    }
+    .avaliacao-produto {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #e3202b;
+      text-decoration: underline;
+    }
+    .avaliacao-produto:hover { color: #b9141e; }
+    .avaliacao h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #222;
+      margin-bottom: 6px;
     }
     .estrelas {
       color: #f5b301;
-      font-size: 22px;
-      letter-spacing: 2px;
+      font-size: 20px;
+      letter-spacing: 1px;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .estrelas .vazia { color: #d8d8d8; }
+    .estrelas .vazia { color: #d0d0d0; }
     .avaliacao p {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
-      color: #333;
-      margin-bottom: 16px;
+      color: #666;
     }
-    .autor {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .autor-foto {
-      width: 40px;
-      height: 40px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #c4e04a, #6fd13f);
-      color: #fff;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    }
-    .autor strong { display: block; font-size: 15px; }
-    .autor span { font-size: 13px; color: #777; }
 
     /* ===== GAVETA DO CARRINHO (abre da direita para a esquerda) ===== */
     .gaveta {
@@ -728,34 +755,49 @@
   </section>
 
   <!-- AVALIAÇÕES -->
-  <!-- Exemplos: troque pelos comentários reais dos seus clientes.
+  <!-- Exemplos (texto lorem ipsum e nomes fictícios): troque pelos comentários reais dos seus clientes antes de publicar.
        Para mudar as estrelas, deixe só as cheias (★) ou use <span class="vazia">★</span> para estrela vazia. -->
   <section class="avaliacoes" id="avaliacoes">
     <div class="secao">
-      <h2 class="titulo-secao">Avaliações</h2>
+      <h2 class="titulo-secao titulo-com-icone"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8L2.2 9.5l6.9-.7z"/></svg> A voz do povo</h2>
       <div class="grade-avaliacoes">
         <div class="avaliacao">
-          <div class="estrelas">★★★★★</div>
-          <p>Texto da avaliação do cliente. Troque por um comentário real sobre o produto ou a experiência de compra.</p>
-          <div class="autor">
-            <div class="autor-foto">C</div>
-            <div><strong>Nome do cliente</strong><span>Comprou: Fields of Mistria</span></div>
+          <div class="avaliacao-foto"><img src="imagens/fields-of-mistria.jpg" alt="Foto de Fields of Mistria" style="object-position: center top;"></div>
+          <div class="avaliacao-info">
+            <div class="avaliacao-topo">
+              <strong>Lucas Ferreira</strong>
+              <span class="data">24/11/2026</span>
+            </div>
+            <a href="#novidades" class="avaliacao-produto">Fields of Mistria</a>
+            <h3>Arte linda, ótima qualidade!</h3>
+            <div class="estrelas">★★★★★</div>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
           </div>
         </div>
         <div class="avaliacao">
-          <div class="estrelas">★★★★★</div>
-          <p>Texto da avaliação do cliente. Troque por um comentário real sobre o produto ou a experiência de compra.</p>
-          <div class="autor">
-            <div class="autor-foto">C</div>
-            <div><strong>Nome do cliente</strong><span>Comprou: Balatro</span></div>
+          <div class="avaliacao-foto"><img src="imagens/balatro.jpg" alt="Foto de Balatro" style="object-position: center 35%;"></div>
+          <div class="avaliacao-info">
+            <div class="avaliacao-topo">
+              <strong>Mariana Souza</strong>
+              <span class="data">21/11/2026</span>
+            </div>
+            <a href="#novidades" class="avaliacao-produto">Balatro</a>
+            <h3>O que passa na mente do palhaço</h3>
+            <div class="estrelas">★★★★<span class="vazia">★</span></div>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
           </div>
         </div>
         <div class="avaliacao">
-          <div class="estrelas">★★★★<span class="vazia">★</span></div>
-          <p>Texto da avaliação do cliente. Troque por um comentário real sobre o produto ou a experiência de compra.</p>
-          <div class="autor">
-            <div class="autor-foto">C</div>
-            <div><strong>Nome do cliente</strong><span>Comprou: Katana Zero</span></div>
+          <div class="avaliacao-foto"><img src="imagens/katana-zero.jpg" alt="Foto de Katana Zero" style="object-position: center;"></div>
+          <div class="avaliacao-info">
+            <div class="avaliacao-topo">
+              <strong>Rafael Lima</strong>
+              <span class="data">18/11/2026</span>
+            </div>
+            <a href="#novidades" class="avaliacao-produto">Katana Zero</a>
+            <h3>O MELHOR QUE TEM</h3>
+            <div class="estrelas">★★★★★</div>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</p>
           </div>
         </div>
       </div>
