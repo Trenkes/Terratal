@@ -53,6 +53,11 @@
       gap: 32px;
     }
 
+    /* header: nada quebra linha */
+    nav ul { gap: 22px !important; }
+    .carrinho, .login { white-space: nowrap; }
+    .header-conteudo { gap: 24px; }
+    .busca { max-width: 300px !important; }
     /* ===== BUSCA ===== */
     .busca {
       flex: 1;
@@ -126,8 +131,9 @@
       list-style: none;
       display: flex;
       gap: 32px;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 900;
+      white-space: nowrap;
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
     }
     nav a { display: flex; align-items: center; gap: 6px; }
@@ -431,6 +437,303 @@
     }
     .botao-promo:hover { filter: brightness(1.08); }
 
+    /* ===================================================================
+       SEÇÕES DE APRESENTAÇÃO DO PRODUTO
+       (problema, solução, experiência, decisões de design, processo)
+       =================================================================== */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 90px; } /* o header fixo não cobre o título ao clicar no menu */
+    .bloco { padding: 56px 24px; background: #fff; }
+    .bloco-claro { background: linear-gradient(180deg, #f4f9e4 0%, #e8f4cf 100%); }
+    .bloco .secao { max-width: 1020px; }
+    .bloco-intro {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #444;
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .bloco-intro strong { color: #222; }
+
+    .texto-corrido { max-width: 820px; }
+    .texto-corrido p {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #444;
+    }
+    .texto-corrido p + p { margin-top: 14px; }
+    .texto-corrido strong { color: #222; }
+
+    /* dados / validação */
+    .bloco-dados { background: radial-gradient(circle at 30% 20%, #2f3a6b, #141a33 70%); position: relative; overflow: hidden; }
+    .bloco-dados::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+      background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(rgba(255,255,255,.7) 1px, transparent 1.5px);
+      background-size: 60px 60px, 97px 97px; background-position: 0 0, 30px 40px;
+    }
+    .bloco-dados .secao { position: relative; }
+    .titulo-dados {
+      font-size: 40px; font-weight: 900; text-transform: uppercase; color: #fff; margin-bottom: 24px;
+      text-shadow: 0 0 18px rgba(200, 240, 90, 0.5);
+    }
+    .dado {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid #c8f05a;
+      border-radius: 4px;
+      padding: 20px 18px;
+      box-shadow: 0 0 14px rgba(200, 240, 90, 0.2);
+    }
+    .dado strong { display: block; font-size: 46px; font-weight: 900; line-height: 1; color: #c8f05a; text-shadow: 0 0 14px rgba(200,240,90,.45); margin-bottom: 10px; }
+    .dado p { font-family: "Nunito Sans", sans-serif; font-size: 15px; line-height: 1.5; color: #dfe4ff; }
+    .dado p b { color: #fff; }
+    .dado span { display: block; margin-top: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #8f9bd0; }
+    .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .casos { margin-top: 18px; }
+    .caso { background: #fff; border-radius: 4px; padding: 20px 22px; }
+    .caso h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; color: #222; }
+    .caso p { font-family: "Nunito Sans", sans-serif; font-size: 15px; line-height: 1.55; color: #555; }
+    .fontes { margin-top: 18px; font-family: "Nunito Sans", sans-serif; font-size: 13px; color: #8f9bd0; }
+    .fontes a { color: #c8f05a; text-decoration: underline; }
+
+    .nome-origem {
+      margin-top: 22px;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      color: #dfe4ff;
+    }
+    .nome-origem img { width: 52px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(200,240,90,.45)); }
+    .nome-origem p { font-family: "Nunito Sans", sans-serif; font-size: 16px; line-height: 1.55; }
+    .nome-origem strong { font-family: "Nunito", sans-serif; font-weight: 900; color: #c8f05a; margin-right: 4px; }
+    .nome-origem b { color: #fff; }
+
+    /* cartões com ícone (problema, experiência, diferenciais) */
+    .grade-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grade-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .info-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 22px 20px;
+    }
+    .info-icone {
+      width: 52px;
+      height: 52px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 8px rgba(227, 32, 43, 0.25);
+    }
+    .info-icone.verde {
+      background: linear-gradient(180deg, #9be05a 0%, #5fb52a 50%, #4a9a1c 51%, #5fb52a 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 8px rgba(74, 154, 28, 0.25);
+    }
+    .info-icone.azul {
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      color: #c8f05a;
+    }
+    .info-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 8px; line-height: 1.25; }
+    .info-card p { font-size: 15px; line-height: 1.55; color: #555; }
+    .info-card .beneficio {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d6e6b8;
+      font-size: 14px;
+      color: #3d6b1c;
+    }
+    .info-card .beneficio strong { color: #2c5a0e; }
+
+    /* passo a passo (como funciona) */
+    .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: passo; }
+    .passo {
+      position: relative;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 26px 20px 22px 20px;
+    }
+    .passo::before {
+      counter-increment: passo;
+      content: counter(passo);
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #1d3a12;
+      background: linear-gradient(180deg, #e6f7a0 0%, #c4e04a 50%, #a6d33a 51%, #b9e04e 100%);
+      border: 1px solid #6aa51f;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+    .passo h3 { font-size: 19px; font-weight: 900; margin: 8px 0 8px; }
+    .passo p { font-size: 15px; line-height: 1.55; color: #555; }
+    .problema-solucao {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      color: #fff;
+      border-radius: 4px;
+      padding: 22px 26px;
+    }
+    .problema-solucao div span {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c8f05a;
+      margin-bottom: 4px;
+    }
+    .problema-solucao div { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .problema-solucao .seta-ps { font-size: 28px; color: #c8f05a; font-weight: 900; }
+
+    /* persona */
+    .persona { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+    .persona-card, .persona-match { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 24px; }
+    .persona-avatar {
+      width: 84px; height: 84px; border-radius: 4px; margin-bottom: 12px;
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .persona-avatar img { width: 62px; }
+    .persona-card h3 { font-size: 24px; font-weight: 900; }
+    .persona-sub { font-family: "Nunito Sans", sans-serif; color: #777; font-size: 15px; margin-bottom: 12px; }
+    .persona-bio { font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 16px; }
+    .persona-listas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .persona-listas h4 { font-size: 15px; font-weight: 900; color: #e3202b; text-transform: uppercase; margin-bottom: 6px; }
+    .persona-listas ul { padding-left: 18px; font-family: "Nunito Sans", sans-serif; font-size: 14px; line-height: 1.5; color: #555; }
+    .persona-listas li + li { margin-top: 4px; }
+    .persona-match h3 { font-size: 20px; font-weight: 900; margin-bottom: 14px; }
+    .match { display: grid; grid-template-columns: 1fr 26px 1fr; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px dashed #d6e6b8; }
+    .match:first-of-type { border-top: 0; padding-top: 0; }
+    .match-de { font-family: "Nunito Sans", sans-serif; font-size: 14px; color: #555; }
+    .match-seta { color: #6fd13f; font-weight: 900; font-size: 20px; text-align: center; }
+    .match-para { font-size: 14px; font-weight: 800; color: #2c5a0e; }
+
+    /* decisões de design */
+    .decisao {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 22px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .decisao + .decisao { margin-top: 16px; }
+    .decisao-visual {
+      border-radius: 4px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .decisao h3 { font-size: 19px; font-weight: 900; margin-bottom: 6px; }
+    .decisao p { font-size: 15px; line-height: 1.55; color: #555; }
+    .decisao p + p { margin-top: 6px; }
+    .rotulo {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      color: #fff;
+      background: #e3202b;
+    }
+    .rotulo.porque { background: #4a9a1c; }
+    .amostras-cor { display: flex; gap: 6px; }
+    .amostras-cor i {
+      width: 38px; height: 70px; border-radius: 4px; display: block;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 4px rgba(0,0,0,.15);
+    }
+    .amostra-fonte { text-align: center; color: #1d3a12; }
+    .amostra-fonte b { display: block; font-size: 44px; font-weight: 900; line-height: 1; }
+    .amostra-fonte small { font-family: "Nunito Sans", sans-serif; font-size: 14px; color: #555; }
+    .botao-demo {
+      display: inline-block; padding: 10px 18px; font-weight: 900; color: #fff; border-radius: 4px;
+      border: 1px solid #9e0f17; text-shadow: 0 2px 3px rgba(0,0,0,.45);
+      background: linear-gradient(180deg, #ff7a80 0%, #e3202b 50%, #c0121c 51%, #e3202b 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 10px rgba(0,0,0,.25);
+    }
+
+    /* processo / linha do tempo */
+    .linha-tempo { position: relative; }
+    .etapa {
+      display: grid;
+      grid-template-columns: 56px 1fr 300px;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 28px;
+      position: relative;
+    }
+    .etapa::before {
+      content: "";
+      position: absolute;
+      left: 27px;
+      top: 48px;
+      bottom: 0;
+      width: 3px;
+      background: #c8f05a;
+    }
+    .etapa:last-child::before { display: none; }
+    .etapa-num {
+      width: 56px; height: 56px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 8px rgba(227,32,43,.25);
+      text-shadow: 0 2px 3px rgba(0,0,0,.4);
+      position: relative; z-index: 1;
+    }
+    .etapa h3 { font-size: 20px; font-weight: 900; margin: 2px 0 6px; }
+    .etapa p { font-size: 15px; line-height: 1.55; color: #555; }
+    .etapa .mudanca {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #3d6b1c;
+      background: #f1f8df;
+      border-left: 3px solid #6fd13f;
+      padding: 8px 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    .etapa .mudanca strong { color: #2c5a0e; }
+    .etapa-img {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f4f4f4;
+      aspect-ratio: 4 / 3;
+    }
+    .etapa-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .antes-depois { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: auto; background: none; border: 0; }
+    .antes-depois figure { border: 1px solid #ddd; border-radius: 4px; overflow: hidden; margin: 0; background: #f4f4f4; }
+    .antes-depois img { aspect-ratio: 4 / 3; height: auto; }
+    .antes-depois figcaption { font-size: 12px; font-weight: 900; text-transform: uppercase; text-align: center; padding: 4px; background: #fff; color: #555; }
+
     /* ===== AVALIAÇÕES ("A voz do povo") ===== */
     .avaliacoes {
       background: linear-gradient(180deg, #f4f9e4 0%, #e2f2c4 100%);
@@ -615,6 +918,12 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
+    footer .autor-projeto {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 15px;
+      color: #ccc;
+      margin-bottom: 8px;
+    }
     .links-rodape {
       display: flex;
       justify-content: center;
@@ -642,13 +951,14 @@
   <!-- CABEÇALHO -->
   <header>
     <div class="header-conteudo">
-      <a href="#" class="logo">
+      <a href="index.html" class="logo">
         <img src="imagens/logo.svg" alt="Terratal">
       </a>
       <nav>
         <ul>
           <li><a href="#novidades">Catálogo <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           <li><a href="#novidades">Coleções <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="galeria.html">Galeria</a></li>
         </ul>
       </nav>
       <form class="busca" action="#" role="search">
@@ -676,7 +986,7 @@
       <div class="destaque-texto">
         <span>Lançamento</span>
         <h1>Seus jogos indie favoritos, agora na sua estante.</h1>
-        <p>Edições físicas de jogos de PC, com caixa, disco e extras, feitas junto com os criadores.</p>
+        <p>Jogos indie de PC em DVD: offline, sem launcher e seus para sempre. Feitos junto com os criadores.</p>
         <a href="#novidades" class="botao">Compre agora</a>
       </div>
       <div class="destaque-imagem">
@@ -687,6 +997,88 @@
 
   <!-- FAIXA DECORATIVA -->
   <div class="faixa"></div>
+
+  <!-- ================= A SOLUÇÃO / COMO FUNCIONA ================= -->
+  <section class="bloco" id="como-funciona">
+    <div class="secao">
+      <h2 class="titulo-secao">A solução: como a Terratal funciona</h2>
+      <div class="texto-corrido">
+        <p>A Terratal transforma jogos digitais em <strong>DVDs oficiais</strong>, feitos em parceria com os criadores. Cada edição vem com <strong>instalador offline, livreto, arte própria e merch</strong>, e o jogo é <strong>seu para sempre</strong>, sem precisar de launcher, conta ou internet.</p>
+      </div>
+      <div class="nome-origem">
+        <img src="imagens/disco.svg" alt="">
+        <p><strong>Por que "Terratal"?</strong> O nome vem de <b>terra natal</b>. O disco voador <b>abduz os jogos do mundo digital</b> e os traz para a mídia física, devolvendo cada jogo à sua terra natal: a estante do jogador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DADOS / VALIDAÇÃO DO MERCADO ================= -->
+  <!-- Dica: adicione aqui também os resultados da sua própria pesquisa (ex.: "X de Y pessoas pagariam mais pelo jewel case"). -->
+  <section class="bloco bloco-dados" id="dados">
+    <div class="secao">
+      <h2 class="titulo-dados">O que dizem os dados</h2>
+      <div class="grade-3">
+        <div class="dado">
+          <strong>81%</strong>
+          <p>de quem prefere jogos físicos diz que o motivo é a <b>posse permanente</b>.</p>
+          <span>Pesquisa YouGov, EUA</span>
+        </div>
+        <div class="dado">
+          <strong>71%</strong>
+          <p>dos jogadores dizem que <b>vão sentir falta de comprar jogos físicos</b>. Só 13% ficariam felizes com um futuro 100% digital.</p>
+          <span>Windows Central, 1.577 jogadores</span>
+        </div>
+        <div class="dado">
+          <strong>80%</strong>
+          <p>dos jogos de Nintendo Switch vendidos na Europa ainda são <b>em mídia física</b>.</p>
+          <span>The Game Business, 2025</span>
+        </div>
+      </div>
+      <div class="grade-3 casos">
+        <div class="caso">
+          <h3>Lojas digitais podem fechar</h3>
+          <p>Em 2021, a Sony anunciou o fechamento das lojas digitais do <b>PS3, PS Vita e PSP</b>, o que afetaria mais de 2.000 jogos, mais de 100 deles sem versão em nenhum outro lugar. Depois da reação dos jogadores, manteve PS3 e Vita, mas <b>a loja do PSP fechou</b>.</p>
+        </div>
+        <div class="caso">
+          <h3>Comprar digital é comprar uma licença</h3>
+          <p>Desde 2025, uma lei da Califórnia obriga lojas digitais a avisar que o jogador está comprando <b>uma licença, não o jogo</b>. A Steam passou a mostrar esse aviso no carrinho.</p>
+        </div>
+        <div class="caso">
+          <h3>Edições de colecionador esgotam</h3>
+          <p>A edição de colecionador de <b>Clair Obscur: Expedition 33</b> esgotou <b>meses antes do lançamento</b>, e o estúdio disse que não imaginava uma procura tão alta. A do indie <b>Huntdown</b> acabou em <b>menos de 12 horas</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= O QUE A TERRATAL OFERECE ================= -->
+  <section class="bloco bloco-claro" id="experiencia">
+    <div class="secao">
+      <h2 class="titulo-secao">Por que a Terratal</h2>
+      <div class="grade-4">
+        <div class="info-card">
+          <div class="info-icone verde"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+          <h3>DVD offline e vitalício</h3>
+          <p>O jogo roda sem launcher, sem conta e sem internet. Se quiser, dá para atualizar de forma opcional.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icone verde"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 3v18"/><circle cx="14" cy="12" r="4"/></svg></div>
+          <h3>Jewel case com arte oficial</h3>
+          <p>Arte própria, desenvolvida em parceria com os criadores ou distribuidoras de cada título.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icone verde"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
+          <h3>Edição de colecionador em box</h3>
+          <p>Uma box que reúne a mídia física e itens adicionais exclusivos.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icone verde"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg></div>
+          <h3>Desconto para quem já tem o jogo</h3>
+          <p>Quem já possui a cópia digital paga menos na versão física. Quem compra direto paga o valor normal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- NOVIDADES -->
   <section class="novidades" id="novidades">
@@ -807,6 +1199,7 @@
   <!-- RODAPÉ -->
   <footer>
     <p class="copyright">Copyright 2026 Terratal</p>
+    <p class="autor-projeto">Projeto de Nicholas de Alencar Girotto · SENAC 2026.2</p>
     <div class="links-rodape">
       <a href="#">Política de Privacidade</a>
       <a href="#">Acessibilidade</a>

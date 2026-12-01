@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- só versão de computador: no celular a página aparece igual, em tamanho reduzido -->
+  <meta name="viewport" content="width=1280">
+  <title>Galeria — Terratal</title>
+  <style>
+    /* Fonte Nunito, salva na pasta fontes/ */
+    @font-face { font-family: "Nunito"; src: url("fontes/nunito-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Nunito"; src: url("fontes/nunito-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Nunito"; src: url("fontes/nunito-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Nunito"; src: url("fontes/nunito-800.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Nunito"; src: url("fontes/nunito-900.woff2") format("woff2"); font-weight: 900; }
+    /* Nunito Sans: para textos corridos (parágrafos, descrições, avaliações) */
+    @font-face { font-family: "Nunito Sans"; src: url("fontes/nunito-sans-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Nunito Sans"; src: url("fontes/nunito-sans-400-italico.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+    @font-face { font-family: "Nunito Sans"; src: url("fontes/nunito-sans-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Nunito Sans"; src: url("fontes/nunito-sans-700.woff2") format("woff2"); font-weight: 700; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #f2f2f2;
+      color: #222;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* textos corridos em Nunito Sans (mais confortável para ler) */
+    p, .busca input, footer, .promo-sub, .autor span {
+      font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ===== CABEÇALHO (faixa vermelha) ===== */
+    header {
+      /* mesmo degradê das faixas "Novidades" e "Avaliações" */
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-conteudo {
+      /* largura total, como na Fangamer: logo + menu à esquerda, resto à direita */
+      padding: 18px 32px 10px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* header: nada quebra linha */
+    nav ul { gap: 22px !important; }
+    .carrinho, .login { white-space: nowrap; }
+    .header-conteudo { gap: 24px; }
+    .busca { max-width: 300px !important; }
+    /* ===== BUSCA ===== */
+    .busca {
+      flex: 1;
+      display: flex;
+      min-width: 180px;
+      max-width: 380px;
+      margin-left: auto; /* empurra busca, login e carrinho para a direita */
+    }
+    .busca input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 18px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-right: none;
+      border-radius: 4px 0 0 4px;
+      background: linear-gradient(180deg, #f2f2f2 0%, #ffffff 40%);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+      outline: none;
+    }
+    .busca input:focus { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(255, 255, 255, 0.5); }
+    .busca button {
+      width: 52px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, #d9f07a 0%, #b4e03c 50%, #8fcc2a 51%, #a6dc3e 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+    }
+    .busca button svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+    .busca button:hover { filter: brightness(1.08); }
+
+    /* ===== LOGIN + CARRINHO ===== */
+    .acoes {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .login {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 17px;
+      font-weight: 900;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+    .login svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+    .login:hover { text-decoration: underline; }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .logo img {
+      height: 60px;
+      display: block;
+      /* sobe a logo para o "ERRATAL" ficar alinhado com o menu */
+      position: relative;
+      top: -8px;
+      filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.45));
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      font-size: 19px;
+      font-weight: 900;
+      white-space: nowrap;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+    nav a { display: flex; align-items: center; gap: 6px; }
+    nav a:hover { text-decoration: underline; }
+    /* setinha indicando que o item tem mais opções */
+    nav .seta {
+      margin-top: 2px;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+      transition: transform 0.2s;
+    }
+    nav a:hover .seta { transform: translateY(2px); }
+    .carrinho {
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 50%, #f0f0f0 51%, #e4e4e4 100%);
+      color: #e3202b;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 #fff;
+    }
+
+    /* ===== DESTAQUE (área verde) ===== */
+    .destaque {
+      background: linear-gradient(180deg, #e2edb0 0%, #c4e04a 50%, #6fd13f 100%);
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+    }
+    .destaque-conteudo {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+    .destaque-texto { flex: 1; }
+    .destaque-texto span {
+      background: #e3202b;
+      color: #fff;
+      padding: 4px 14px;
+      font-weight: 900;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      font-size: 14px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .destaque-texto h1 {
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 16px 0;
+      color: #1d3a12;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 255, 255, 0.7);
+    }
+    .destaque-texto p {
+      font-size: 18px;
+      margin-bottom: 24px;
+      max-width: 460px;
+    }
+    .botao {
+      display: inline-block;
+      background: linear-gradient(180deg, #ff7a80 0%, #e3202b 50%, #c0121c 51%, #e3202b 100%);
+      color: #fff;
+      padding: 14px 30px;
+      font-weight: 900;
+      font-size: 18px;
+      border-radius: 4px;
+      border: 1px solid #9e0f17;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .botao:hover { filter: brightness(1.08); }
+    .destaque-imagem {
+      flex: 1;
+      background: none; /* sem fundo: a imagem é transparente */
+      border-radius: 4px;
+      aspect-ratio: 4 / 3;
+    }
+    .destaque-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      /* sombra suave embaixo da caixa e do disco */
+      filter: drop-shadow(0 14px 18px rgba(30, 60, 10, 0.35));
+      display: block;
+    }
+
+    /* ===== FAIXA DECORATIVA (azul-noite com estrelinhas, embaixo do destaque) ===== */
+    .faixa {
+      position: relative;
+      z-index: 2;
+      height: 34px;
+      margin: -14px -2% 0;
+      width: 104%;
+      /* levemente inclinada, como a faixa da Fangamer */
+      transform: rotate(-0.7deg);
+      /* azul-noite com estrelinhas brancas (todas inteiras dentro da faixa) */
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='34'%3E%3Cg fill='%23ffffff' fill-opacity='0.6'%3E%3Cpath d='M10 8L10.8 10.2L13 11L10.8 11.8L10 14L9.2 11.8L7 11L9.2 10.2ZM32 20.5L32.7 22.3L34.5 23L32.7 23.7L32 25.5L31.3 23.7L29.5 23L31.3 22.3ZM54 8L54.6 9.4L56 10L54.6 10.6L54 12L53.4 10.6L52 10L53.4 9.4ZM76 18L76.8 20.2L79 21L76.8 21.8L76 24L75.2 21.8L73 21L75.2 20.2Z'/%3E%3Ccircle cx='22' cy='26' r='0.8' /%3E%3Ccircle cx='44' cy='17' r='0.9' /%3E%3Ccircle cx='66' cy='8' r='0.7' /%3E%3Ccircle cx='86' cy='13' r='0.8' /%3E%3C/g%3E%3C/svg%3E") 0 0 / 92px 34px repeat-x,
+        linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    html, body { overflow-x: hidden; }
+    body { overflow-x: clip; }
+
+    /* ===== NOVIDADES ===== */
+    .novidades {
+      background: #fff;
+      padding: 48px 24px 64px;
+    }
+    .secao {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .titulo-secao {
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+      font-weight: 900;
+      color: #fff;
+      font-size: 18px;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+    }
+    /* seção de Novidades um pouco mais larga para os cards ficarem mais largos */
+    .novidades .secao, .avaliacoes .secao { max-width: 1020px; }
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    .card-imagem {
+      position: relative;
+      background: #d0d0d0;
+      aspect-ratio: 3 / 4; /* retângulo em pé, formato de capa de jogo */
+      overflow: hidden;
+    }
+    .card-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-info { padding: 12px; }
+    /* imagem inteira (sem cortar): a imagem aparece toda e o espaço que sobra
+       é preenchido com uma versão desfocada dela mesma.
+       Use: class="... inteira" style="--capa: url('imagens/arquivo.jpg')" */
+    .inteira {
+      position: relative;
+      overflow: hidden;
+    }
+    .inteira::before {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      background: var(--capa) center / cover;
+      filter: blur(14px) brightness(0.85);
+    }
+    .inteira img {
+      position: relative;
+      object-fit: contain !important;
+    }
+    .fita { z-index: 1; }
+
+    /* fita diagonal na quina da imagem (use em qualquer card: <div class="fita">Texto</div>) */
+    .fita {
+      position: absolute;
+      top: 18px;
+      left: -34px;
+      width: 140px;
+      transform: rotate(-45deg);
+      padding: 5px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(180deg, #e30a13 0%, #e9406f 50%, #e30a13 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .card-info h3 { font-size: 16px; margin-bottom: 4px; }
+    .card-info .tipo { font-size: 13px; color: #777; margin-bottom: 8px; }
+    .card-info p { line-height: 1.3; }
+    .card-info .preco { font-family: "Nunito", sans-serif; font-weight: 800; color: #e3202b; }
+
+    /* ===== BANNER DE PROMOÇÃO (noite estrelada) ===== */
+    .promo {
+      background: #fff;
+      padding: 0 0 48px;
+    }
+    .promo-banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 44px 48px;
+      background: radial-gradient(circle at 30% 20%, #2f3a6b, #141a33 70%);
+    }
+    /* estrelinhas no fundo */
+    .promo-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(#fff 1px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1.5px);
+      background-size: 60px 60px, 97px 97px;
+      background-position: 0 0, 30px 40px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .promo-banner > * { position: relative; }
+    .promo-titulo {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(200, 240, 90, 0.6);
+    }
+    .promo-titulo span { color: #c8f05a; }
+    .promo-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: #cfd6ff;
+      margin-top: 10px;
+    }
+    .promo-produtos {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .promo-produtos .promo-capa {
+      width: 104px;
+      flex-shrink: 0;
+      aspect-ratio: 3 / 4;
+      border: 3px solid #c8f05a;
+      border-radius: 4px;
+      box-shadow: 0 0 14px rgba(200, 240, 90, 0.35), 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+    .promo-produtos .promo-capa img {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+      aspect-ratio: auto;
+    }
+    .promo-produtos img {
+      width: 104px;
+      flex-shrink: 0;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #d0d0d0;
+      border: 3px solid #c8f05a;
+      border-radius: 4px;
+      box-shadow: 0 0 14px rgba(200, 240, 90, 0.35), 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+    .promo-acao {
+      text-align: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      font-style: italic;
+    }
+    .botao-promo {
+      display: inline-block;
+      margin-top: 16px;
+      white-space: nowrap;
+      padding: 16px 30px;
+      font-size: 22px;
+      font-weight: 900;
+      font-style: normal;
+      text-transform: uppercase;
+      color: #1d3a12;
+      border-radius: 4px;
+      border: 1px solid #6aa51f;
+      background: linear-gradient(180deg, #e6f7a0 0%, #c4e04a 50%, #a6d33a 51%, #b9e04e 100%);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 5px 12px rgba(0, 0, 0, 0.4);
+    }
+    .botao-promo:hover { filter: brightness(1.08); }
+
+    /* ===================================================================
+       SEÇÕES DE APRESENTAÇÃO DO PRODUTO
+       (problema, solução, experiência, decisões de design, processo)
+       =================================================================== */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 90px; } /* o header fixo não cobre o título ao clicar no menu */
+    .bloco { padding: 56px 24px; background: #fff; }
+    .bloco-claro { background: linear-gradient(180deg, #f4f9e4 0%, #e8f4cf 100%); }
+    .bloco .secao { max-width: 1020px; }
+    .bloco-intro {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #444;
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .bloco-intro strong { color: #222; }
+
+    .texto-corrido { max-width: 820px; }
+    .texto-corrido p {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #444;
+    }
+    .texto-corrido p + p { margin-top: 14px; }
+    .texto-corrido strong { color: #222; }
+
+    /* dados / validação */
+    .bloco-dados { background: radial-gradient(circle at 30% 20%, #2f3a6b, #141a33 70%); position: relative; overflow: hidden; }
+    .bloco-dados::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+      background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(rgba(255,255,255,.7) 1px, transparent 1.5px);
+      background-size: 60px 60px, 97px 97px; background-position: 0 0, 30px 40px;
+    }
+    .bloco-dados .secao { position: relative; }
+    .titulo-dados {
+      font-size: 40px; font-weight: 900; text-transform: uppercase; color: #fff; margin-bottom: 24px;
+      text-shadow: 0 0 18px rgba(200, 240, 90, 0.5);
+    }
+    .dado {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid #c8f05a;
+      border-radius: 4px;
+      padding: 20px 18px;
+      box-shadow: 0 0 14px rgba(200, 240, 90, 0.2);
+    }
+    .dado strong { display: block; font-size: 46px; font-weight: 900; line-height: 1; color: #c8f05a; text-shadow: 0 0 14px rgba(200,240,90,.45); margin-bottom: 10px; }
+    .dado p { font-family: "Nunito Sans", sans-serif; font-size: 15px; line-height: 1.5; color: #dfe4ff; }
+    .dado p b { color: #fff; }
+    .dado span { display: block; margin-top: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #8f9bd0; }
+    .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .casos { margin-top: 18px; }
+    .caso { background: #fff; border-radius: 4px; padding: 20px 22px; }
+    .caso h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; color: #222; }
+    .caso p { font-family: "Nunito Sans", sans-serif; font-size: 15px; line-height: 1.55; color: #555; }
+    .fontes { margin-top: 18px; font-family: "Nunito Sans", sans-serif; font-size: 13px; color: #8f9bd0; }
+    .fontes a { color: #c8f05a; text-decoration: underline; }
+
+    /* cartões com ícone (problema, experiência, diferenciais) */
+    .grade-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grade-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .info-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 22px 20px;
+    }
+    .info-icone {
+      width: 52px;
+      height: 52px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 8px rgba(227, 32, 43, 0.25);
+    }
+    .info-icone.verde {
+      background: linear-gradient(180deg, #9be05a 0%, #5fb52a 50%, #4a9a1c 51%, #5fb52a 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 8px rgba(74, 154, 28, 0.25);
+    }
+    .info-icone.azul {
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      color: #c8f05a;
+    }
+    .info-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 8px; line-height: 1.25; }
+    .info-card p { font-size: 15px; line-height: 1.55; color: #555; }
+    .info-card .beneficio {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d6e6b8;
+      font-size: 14px;
+      color: #3d6b1c;
+    }
+    .info-card .beneficio strong { color: #2c5a0e; }
+
+    /* passo a passo (como funciona) */
+    .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: passo; }
+    .passo {
+      position: relative;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 26px 20px 22px 20px;
+    }
+    .passo::before {
+      counter-increment: passo;
+      content: counter(passo);
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #1d3a12;
+      background: linear-gradient(180deg, #e6f7a0 0%, #c4e04a 50%, #a6d33a 51%, #b9e04e 100%);
+      border: 1px solid #6aa51f;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+    .passo h3 { font-size: 19px; font-weight: 900; margin: 8px 0 8px; }
+    .passo p { font-size: 15px; line-height: 1.55; color: #555; }
+    .problema-solucao {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      color: #fff;
+      border-radius: 4px;
+      padding: 22px 26px;
+    }
+    .problema-solucao div span {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c8f05a;
+      margin-bottom: 4px;
+    }
+    .problema-solucao div { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .problema-solucao .seta-ps { font-size: 28px; color: #c8f05a; font-weight: 900; }
+
+    /* persona */
+    .persona { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+    .persona-card, .persona-match { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 24px; }
+    .persona-avatar {
+      width: 84px; height: 84px; border-radius: 4px; margin-bottom: 12px;
+      background: linear-gradient(180deg, #2f3a6b 0%, #141a33 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .persona-avatar img { width: 62px; }
+    .persona-card h3 { font-size: 24px; font-weight: 900; }
+    .persona-sub { font-family: "Nunito Sans", sans-serif; color: #777; font-size: 15px; margin-bottom: 12px; }
+    .persona-bio { font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 16px; }
+    .persona-listas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .persona-listas h4 { font-size: 15px; font-weight: 900; color: #e3202b; text-transform: uppercase; margin-bottom: 6px; }
+    .persona-listas ul { padding-left: 18px; font-family: "Nunito Sans", sans-serif; font-size: 14px; line-height: 1.5; color: #555; }
+    .persona-listas li + li { margin-top: 4px; }
+    .persona-match h3 { font-size: 20px; font-weight: 900; margin-bottom: 14px; }
+    .match { display: grid; grid-template-columns: 1fr 26px 1fr; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px dashed #d6e6b8; }
+    .match:first-of-type { border-top: 0; padding-top: 0; }
+    .match-de { font-family: "Nunito Sans", sans-serif; font-size: 14px; color: #555; }
+    .match-seta { color: #6fd13f; font-weight: 900; font-size: 20px; text-align: center; }
+    .match-para { font-size: 14px; font-weight: 800; color: #2c5a0e; }
+
+    /* decisões de design */
+    .decisao {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 22px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .decisao + .decisao { margin-top: 16px; }
+    .decisao-visual {
+      border-radius: 4px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .decisao h3 { font-size: 19px; font-weight: 900; margin-bottom: 6px; }
+    .decisao p { font-size: 15px; line-height: 1.55; color: #555; }
+    .decisao p + p { margin-top: 6px; }
+    .rotulo {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      color: #fff;
+      background: #e3202b;
+    }
+    .rotulo.porque { background: #4a9a1c; }
+    .amostras-cor { display: flex; gap: 6px; }
+    .amostras-cor i {
+      width: 38px; height: 70px; border-radius: 4px; display: block;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 4px rgba(0,0,0,.15);
+    }
+    .amostra-fonte { text-align: center; color: #1d3a12; }
+    .amostra-fonte b { display: block; font-size: 44px; font-weight: 900; line-height: 1; }
+    .amostra-fonte small { font-family: "Nunito Sans", sans-serif; font-size: 14px; color: #555; }
+    .botao-demo {
+      display: inline-block; padding: 10px 18px; font-weight: 900; color: #fff; border-radius: 4px;
+      border: 1px solid #9e0f17; text-shadow: 0 2px 3px rgba(0,0,0,.45);
+      background: linear-gradient(180deg, #ff7a80 0%, #e3202b 50%, #c0121c 51%, #e3202b 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 10px rgba(0,0,0,.25);
+    }
+
+    /* processo / linha do tempo */
+    .linha-tempo { position: relative; }
+    .etapa {
+      display: grid;
+      grid-template-columns: 56px 1fr 300px;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 28px;
+      position: relative;
+    }
+    .etapa::before {
+      content: "";
+      position: absolute;
+      left: 27px;
+      top: 48px;
+      bottom: 0;
+      width: 3px;
+      background: #c8f05a;
+    }
+    .etapa:last-child::before { display: none; }
+    .etapa-num {
+      width: 56px; height: 56px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 8px rgba(227,32,43,.25);
+      text-shadow: 0 2px 3px rgba(0,0,0,.4);
+      position: relative; z-index: 1;
+    }
+    .etapa h3 { font-size: 20px; font-weight: 900; margin: 2px 0 6px; }
+    .etapa p { font-size: 15px; line-height: 1.55; color: #555; }
+    .etapa .mudanca {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #3d6b1c;
+      background: #f1f8df;
+      border-left: 3px solid #6fd13f;
+      padding: 8px 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    .etapa .mudanca strong { color: #2c5a0e; }
+    .etapa-img {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f4f4f4;
+      aspect-ratio: 4 / 3;
+    }
+    .etapa-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .antes-depois { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: auto; background: none; border: 0; }
+    .antes-depois figure { border: 1px solid #ddd; border-radius: 4px; overflow: hidden; margin: 0; background: #f4f4f4; }
+    .antes-depois img { aspect-ratio: 4 / 3; height: auto; }
+    .antes-depois figcaption { font-size: 12px; font-weight: 900; text-transform: uppercase; text-align: center; padding: 4px; background: #fff; color: #555; }
+
+    /* ===== AVALIAÇÕES ("A voz do povo") ===== */
+    .avaliacoes {
+      background: linear-gradient(180deg, #f4f9e4 0%, #e2f2c4 100%);
+      padding: 48px 24px 64px;
+    }
+    .titulo-com-icone { display: flex; align-items: center; gap: 8px; }
+    .titulo-com-icone svg { color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
+    .grade-avaliacoes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .avaliacao {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .avaliacao:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    /* foto do cliente com o produto */
+    .avaliacao-foto {
+      aspect-ratio: 4 / 3;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+    .avaliacao-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avaliacao-info { padding: 12px 14px 16px; }
+    .avaliacao-topo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .avaliacao-topo strong { font-size: 15px; font-weight: 700; flex: 1; }
+    .avaliacao-topo .data {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 13px;
+      color: #999;
+    }
+    .avaliacao-produto {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #e3202b;
+      text-decoration: underline;
+    }
+    .avaliacao-produto:hover { color: #b9141e; }
+    .avaliacao h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #222;
+      margin-bottom: 6px;
+    }
+    .estrelas {
+      color: #f5b301;
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      margin-bottom: 8px;
+    }
+    .estrelas .vazia { color: #d0d0d0; }
+    .avaliacao p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #666;
+    }
+
+    /* ===== GAVETA DO CARRINHO (abre da direita para a esquerda) ===== */
+    .gaveta {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 200;
+      width: 400px;
+      max-width: 90vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #fff;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(105%);
+      transition: transform 0.3s ease;
+    }
+    .gaveta.aberta { transform: translateX(0); }
+    .gaveta-topo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff6a71 0%, #e3202b 55%, #c9151f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .gaveta-fechar {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+      padding: 0 4px;
+    }
+    .gaveta-fechar:hover { transform: scale(1.1); }
+    .gaveta-topo h2 {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-right: 38px; /* centraliza o título descontando o X */
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+    .gaveta-topo h2 svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+    .gaveta-corpo {
+      flex: 1;
+      overflow-y: auto;
+      padding: 56px 28px;
+      text-align: center;
+    }
+    /* disco voador da logo "abduzindo" um carrinho */
+    .ilustracao-vazio {
+      position: relative;
+      width: 170px;
+      height: 180px;
+      margin: 0 auto 28px;
+    }
+    .ilustracao-vazio img { width: 170px; display: block; }
+    .ilustracao-vazio .carrinho-abduzido {
+      position: absolute;
+      left: 68px;
+      bottom: 2px;
+      color: #5a6278;
+      transform: rotate(-12deg);
+      animation: flutuar 2.4s ease-in-out infinite;
+    }
+    @keyframes flutuar {
+      0%, 100% { transform: rotate(-12deg) translateY(0); }
+      50%      { transform: rotate(-8deg) translateY(-10px); }
+    }
+    .gaveta-corpo p {
+      color: #777;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+    .continuar {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 16px;
+      color: #999;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .continuar:hover { color: #e3202b; text-decoration: underline; }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 28px 24px;
+    }
+    footer .copyright {
+      font-family: "Nunito", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    footer .autor-projeto {
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 15px;
+      color: #ccc;
+      margin-bottom: 8px;
+    }
+    .links-rodape {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 15px;
+    }
+    .links-rodape a { text-decoration: underline; color: #ddd; }
+    .links-rodape a:hover { color: #fff; }
+
+    /* ===== TELAS MÉDIAS ===== */
+    @media (max-width: 1100px) {
+      .promo-banner { gap: 24px; padding: 36px 28px; }
+      .promo-titulo { font-size: 44px; }
+      .promo-produtos img, .promo-produtos .promo-capa { width: 80px; }
+      .botao-promo { font-size: 18px; padding: 14px 22px; }
+      .header-conteudo { gap: 18px; }
+      nav ul { gap: 20px; }
+    }
+
+    /* ===== PÁGINA DA GALERIA ===== */
+    .galeria-pagina { min-height: 70vh; background: linear-gradient(180deg, #f4f9e4 0%, #e8f4cf 100%); }
+    .galeria-titulo {
+      font-size: 44px; font-weight: 900; text-transform: uppercase; color: #1d3a12; margin-bottom: 8px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 0 18px rgba(255,255,255,.7);
+    }
+    .mosaico { columns: 3 300px; column-gap: 16px; }
+    .mosaico figure {
+      break-inside: avoid; margin: 0 0 16px; background: #fff; border: 1px solid #ddd; border-radius: 4px;
+      overflow: hidden; cursor: zoom-in; transition: transform .2s, box-shadow .2s;
+    }
+    .mosaico figure:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+    .mosaico img { width: 100%; display: block; }
+    .mosaico figcaption { padding: 10px 14px; font-size: 15px; font-weight: 800; color: #222; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300; background: rgba(10,14,30,.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;
+      opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+    }
+    .lightbox.aberto { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+    .lightbox p { margin-top: 14px; color: #fff; font-weight: 800; font-size: 18px; }
+    .lightbox-fechar {
+      position: absolute; top: 18px; right: 26px; background: none; border: none; color: #fff;
+      font-size: 44px; line-height: 1; cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,.5);
+    }
+
+    .mosaico figure.cd { padding: 22px; }
+    .mosaico figure.cd img { filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); }
+    .lightbox img { background: transparent; box-shadow: none; }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="header-conteudo">
+      <a href="index.html" class="logo">
+        <img src="imagens/logo.svg" alt="Terratal">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html#novidades">Catálogo <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="index.html#novidades">Coleções <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+        </ul>
+      </nav>
+      <form class="busca" action="#" role="search">
+        <input type="search" placeholder="Buscar jogos…" aria-label="Buscar">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="acoes">
+        <a href="#" class="login">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.6 3.8-7.5 8.5-7.5s8.5 2.9 8.5 7.5z" fill="currentColor"/></svg>
+          Entrar
+        </a>
+        <a href="#" class="carrinho" id="abrir-carrinho">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 3h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.4-1l2.4-7.3H6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.8" fill="currentColor"/><circle cx="17.5" cy="20" r="1.8" fill="currentColor"/></svg>
+          Carrinho (0)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= GALERIA / MAKING OF ================= -->
+  <section class="bloco galeria-pagina">
+    <div class="secao">
+      <h1 class="galeria-titulo">Galeria</h1>
+      <p class="bloco-intro">Imagens do projeto e do processo de criação da Terratal.</p>
+
+      <!-- Para adicionar uma imagem: coloque o arquivo em imagens/galeria/ e copie um bloco <figure> abaixo. -->
+      <div class="mosaico">
+        <figure><img src="imagens/galeria/mockup-deltarune.jpg" alt="Mockup da edição física de Deltarune"></figure>
+        <figure><img src="imagens/galeria/wireframe.jpg" alt="Wireframe inicial do site"></figure>
+        <figure><img src="imagens/galeria/rascunho-logo.jpg" alt="Rascunhos à mão da logo da Terratal"></figure>
+        <figure><img src="imagens/galeria/rascunho-logo-2.jpg" alt="Rascunhos de personagem e da logo da Terratal"></figure>
+        <figure><img src="imagens/galeria/capa-deltarune-photoshop.jpg" alt="Capa e contracapa de Deltarune sendo montadas no Photoshop"></figure>
+        <figure><img src="imagens/galeria/capa-fields-photoshop.jpg" alt="Capa e contracapa de Fields of Mistria sendo montadas no Photoshop"></figure>
+        <figure><img src="imagens/galeria/capa-bomb-photoshop.jpg" alt="Capa e contracapa de Bomb Rush Cyberfunk sendo montadas no Photoshop"></figure>
+        <figure><img src="imagens/galeria/capa-deltarune-impressa.jpg" alt="Capa e contracapa de Deltarune impressas"></figure>
+        <figure><img src="imagens/galeria/teste-impressao-discos.jpg" alt="Teste de impressão nos discos"></figure>
+        <figure class="cd"><img src="imagens/galeria/cd-deltarune.webp" alt="Arte do disco de Deltarune"></figure>
+        <figure><img src="imagens/galeria/arte-disco-fields.jpg" alt="Arte do disco de Fields of Mistria em produção"></figure>
+        <figure class="cd"><img src="imagens/galeria/cd-fields-of-mistria.webp" alt="Arte do disco de Fields of Mistria"></figure>
+        <figure class="cd"><img src="imagens/galeria/cd-bomb-rush-cyberfunk.webp" alt="Arte do disco de Bomb Rush Cyberfunk"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- visualizador: clique numa imagem para ampliar -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-fechar" id="lightbox-fechar" aria-label="Fechar">×</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-legenda"></p>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p class="copyright">Copyright 2026 Terratal</p>
+    <p class="autor-projeto">Projeto de Nicholas de Alencar Girotto · SENAC 2026.2</p>
+    <div class="links-rodape">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Acessibilidade</a>
+    </div>
+  </footer>
+
+  <!-- GAVETA DO CARRINHO -->
+  <aside class="gaveta" id="gaveta-carrinho" aria-hidden="true" aria-labelledby="titulo-carrinho">
+    <div class="gaveta-topo">
+      <button class="gaveta-fechar" id="fechar-carrinho" aria-label="Fechar carrinho">×</button>
+      <h2 id="titulo-carrinho"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M2 3h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.4-1l2.4-7.3H6.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.8" fill="currentColor"/><circle cx="17.5" cy="20" r="1.8" fill="currentColor"/></svg> Carrinho</h2>
+    </div>
+    <div class="gaveta-corpo">
+      <div class="ilustracao-vazio">
+        <img src="imagens/disco.svg" alt="">
+        <span class="carrinho-abduzido"><svg viewBox="0 0 24 24" width="56" height="56"><path d="M2 3h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.4-1l2.4-7.3H6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.8" fill="currentColor"/><circle cx="17.5" cy="20" r="1.8" fill="currentColor"/></svg></span>
+      </div>
+      <p>Seu carrinho está vazio!</p>
+      <button class="continuar" id="continuar-comprando">Continuar comprando ›</button>
+    </div>
+  </aside>
+
+  <script>
+    // Abre e fecha a gaveta do carrinho
+    const gaveta = document.getElementById("gaveta-carrinho");
+    function abrirCarrinho(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      gaveta.classList.add("aberta");
+      gaveta.setAttribute("aria-hidden", "false");
+    }
+    function fecharCarrinho() {
+      gaveta.classList.remove("aberta");
+      gaveta.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
+    document.getElementById("fechar-carrinho").addEventListener("click", fecharCarrinho);
+    document.getElementById("continuar-comprando").addEventListener("click", fecharCarrinho);
+    // fecha clicando fora da gaveta ou apertando Esc
+    document.addEventListener("click", function (e) {
+      if (gaveta.classList.contains("aberta") && !gaveta.contains(e.target)) fecharCarrinho();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharCarrinho(); });
+  </script>
+
+  <script>
+    // Galeria: clique numa imagem para ampliar
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbLeg = document.getElementById("lightbox-legenda");
+    document.querySelectorAll(".mosaico figure").forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        const img = fig.querySelector("img");
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lbLeg.textContent = fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "";
+        lb.classList.add("aberto"); lb.setAttribute("aria-hidden", "false");
+      });
+    });
+    function fecharLb() { lb.classList.remove("aberto"); lb.setAttribute("aria-hidden", "true"); }
+    document.getElementById("lightbox-fechar").addEventListener("click", fecharLb);
+    lb.addEventListener("click", function (e) { if (e.target === lb) fecharLb(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharLb(); });
+  </script>
+
+</body>
+</html>
