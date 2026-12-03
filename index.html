@@ -944,6 +944,14 @@
       nav ul { gap: 20px; }
     }
 
+    /* item "Galeria" em destaque no menu */
+    nav a.menu-destaque {
+      color: #ffe14d;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+    nav a.menu-destaque:hover { color: #fff27a; }
   </style>
 </head>
 <body>
@@ -958,7 +966,7 @@
         <ul>
           <li><a href="#novidades">Catálogo <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           <li><a href="#novidades">Coleções <svg class="seta" viewBox="0 0 12 8" width="12" height="8"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="galeria.html" class="menu-destaque">Galeria</a></li>
         </ul>
       </nav>
       <form class="busca" action="#" role="search">
